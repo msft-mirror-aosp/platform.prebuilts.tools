@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>net.bytebuddy</groupId>
     <artifactId>byte-buddy-parent</artifactId>
-    <version>1.17.7</version>
+    <version>1.12.16</version>
     <packaging>pom</packaging>
 
     <inceptionYear>2014</inceptionYear>
@@ -59,31 +58,30 @@
     <properties>
         <copyright.holder>Rafael Winterhalter</copyright.holder>
         <bytebuddy.extras>false</bytebuddy.extras>
-        <bytebuddy.original-sources>true</bytebuddy.original-sources>
         <bytebuddy.integration>false</bytebuddy.integration>
-        <bytebuddy.experimental>true</bytebuddy.experimental>
+        <bytebuddy.experimental>false</bytebuddy.experimental>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.build.outputTimestamp>1755382877</project.build.outputTimestamp>
+        <project.build.outputTimestamp>0</project.build.outputTimestamp>
         <sourcecode.main.version>1.5</sourcecode.main.version>
         <sourcecode.test.version>1.6</sourcecode.test.version>
         <bytecode.main.version>1.5</bytecode.main.version>
         <bytecode.test.version>1.6</bytecode.test.version>
         <pitest.target>net.bytebuddy</pitest.target>
-        <version.asm>9.8</version.asm>
-        <version.asmjdkbridge>0.0.10</version.asmjdkbridge>
+        <nexus.url>https://s01.oss.sonatype.org</nexus.url>
+        <version.asm>9.3</version.asm>
         <version.jna>5.12.1</version.jna>
         <version.junit>4.13.2</version.junit>
         <version.mockito>2.28.2</version.mockito>
         <version.plugin.clean>3.2.0</version.plugin.clean>
-        <version.plugin.bundle>5.1.9</version.plugin.bundle>
+        <version.plugin.bundle>5.1.7</version.plugin.bundle>
         <version.plugin.compiler>3.10.1</version.plugin.compiler>
         <version.plugin.install>3.0.1</version.plugin.install>
         <version.plugin.deploy>3.0.0</version.plugin.deploy>
-        <version.plugin.publishing>0.7.0</version.plugin.publishing>
-        <version.plugin.versions>2.18.0</version.plugin.versions>
+        <version.plugin.staging>1.6.13</version.plugin.staging>
+        <version.plugin.versions>2.11.0</version.plugin.versions>
         <version.plugin.javadoc>3.4.0</version.plugin.javadoc>
         <version.plugin.source>3.2.1</version.plugin.source>
-        <version.plugin.shade>3.5.2</version.plugin.shade>
+        <version.plugin.shade>3.3.0</version.plugin.shade>
         <version.plugin.gpg>3.0.1</version.plugin.gpg>
         <version.plugin.jxr>3.2.0</version.plugin.jxr>
         <version.plugin.buildhelper>3.3.0</version.plugin.buildhelper>
@@ -91,25 +89,24 @@
         <version.plugin.site>3.12.0</version.plugin.site>
         <version.plugin.exec>3.1.0</version.plugin.exec>
         <version.plugin.plugin>3.6.4</version.plugin.plugin>
-        <version.plugin.release>3.1.1</version.plugin.release>
+        <version.plugin.release>2.5.3</version.plugin.release>
         <version.plugin.resources>3.2.0</version.plugin.resources>
         <version.plugin.assembly>3.4.2</version.plugin.assembly>
         <version.plugin.dependency>3.3.0</version.plugin.dependency>
         <version.plugin.help>3.2.0</version.plugin.help>
         <version.plugin.surefire>2.22.2</version.plugin.surefire>
-        <version.plugin.pitest>1.17.3</version.plugin.pitest>
+        <version.plugin.pitest>1.9.2</version.plugin.pitest>
         <version.plugin.animal-sniffer>1.21</version.plugin.animal-sniffer>
         <version.plugin.enforcer>3.1.0</version.plugin.enforcer>
-        <version.plugin.jacoco>0.8.12</version.plugin.jacoco>
+        <version.plugin.jacoco>0.8.8</version.plugin.jacoco>
         <version.plugin.coveralls>4.3.0</version.plugin.coveralls>
         <version.plugin.checkstyle>3.1.2</version.plugin.checkstyle>
         <version.plugin.jitwatch>1.1</version.plugin.jitwatch>
-        <version.plugin.spotbugs>4.8.3.1</version.plugin.spotbugs>
-        <version.plugin.modulemaker>1.11</version.plugin.modulemaker>
+        <version.plugin.spotbugs>4.2.3</version.plugin.spotbugs>
+        <version.plugin.modulemaker>1.9</version.plugin.modulemaker>
         <version.plugin.license>3.0</version.plugin.license>
         <version.plugin.japicmp>0.15.7</version.plugin.japicmp>
         <version.plugin.antrun>3.1.0</version.plugin.antrun>
-        <version.plugin.bytecode-update>1.0</version.plugin.bytecode-update>
         <version.checkstyle>9.3</version.checkstyle>
         <version.android.sdk>4.1.1.4</version.android.sdk>
         <version.utility.findbugs>3.0.1</version.utility.findbugs>
@@ -123,7 +120,6 @@
         <modulemaker.skip>false</modulemaker.skip>
         <javadoc.download.skip>false</javadoc.download.skip>
         <repository.url>git@github.com:raphw/byte-buddy.git</repository.url>
-        <surefire.arguments />
     </properties>
 
     <licenses>
@@ -153,13 +149,11 @@
         <url>https://github.com/raphw/byte-buddy/issues</url>
     </issueManagement>
 
-    <!-- Cannot fix artifact appending, as this requires newer Maven what breaks builds on old JDKs.
-         https://maven.apache.org/ref/3.9.9/maven-model-builder/index.html#inheritance-assembly -->
     <scm>
         <connection>scm:git:${repository.url}</connection>
         <developerConnection>scm:git:${repository.url}</developerConnection>
         <url>${repository.url}</url>
-        <tag>byte-buddy-1.17.7</tag>
+        <tag>byte-buddy-1.12.16</tag>
     </scm>
 
     <dependencies>
@@ -187,7 +181,8 @@
                 <artifactId>maven-release-plugin</artifactId>
                 <version>${version.plugin.release}</version>
                 <configuration>
-                    <releaseProfiles>extras,gpg,gradle-release,multi-release</releaseProfiles>
+                    <useReleaseProfile>false</useReleaseProfile>
+                    <releaseProfiles>extras,gpg,gradle-release</releaseProfiles>
                     <autoVersionSubmodules>true</autoVersionSubmodules>
                     <tagNameFormat>byte-buddy-@{project.version}</tagNameFormat>
                 </configuration>
@@ -235,7 +230,6 @@
                     <sourceDirectories>
                         <sourceDirectory>${project.basedir}/byte-buddy-dep/src/main/java-6</sourceDirectory>
                     </sourceDirectories>
-                    <failOnServiceError>false</failOnServiceError>
                 </configuration>
             </plugin>
             <!-- Also allow for manual spotbugs execution. Note that the generated warnings do not always apply for Byte Buddy's use case. -->
@@ -271,6 +265,7 @@
                     <failIfMissing>true</failIfMissing>
                     <encoding>${project.build.sourceEncoding}</encoding>
                     <properties>
+                        <current.year>Present</current.year>
                         <copyright.holder>${copyright.holder}</copyright.holder>
                     </properties>
                     <includes>
@@ -291,6 +286,18 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+            <!-- Setup plugin for deployment to Maven Central. -->
+            <plugin>
+                <groupId>org.sonatype.plugins</groupId>
+                <artifactId>nexus-staging-maven-plugin</artifactId>
+                <version>${version.plugin.staging}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <serverId>central</serverId>
+                    <nexusUrl>${nexus.url}</nexusUrl>
+                    <autoReleaseAfterClose>true</autoReleaseAfterClose>
+                </configuration>
             </plugin>
             <!-- Allow for automated version updates. -->
             <plugin>
@@ -322,7 +329,6 @@
                     <configuration>
                         <!-- Setting this property suppresses a warning on implicit setting the filter encoding. -->
                         <encoding>${project.build.sourceEncoding}</encoding>
-                        <propertiesEncoding>${project.build.sourceEncoding}</propertiesEncoding>
                     </configuration>
                 </plugin>
                 <plugin>
@@ -335,8 +341,6 @@
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>${version.plugin.surefire}</version>
                     <configuration>
-                        <argLine>${surefire.arguments}</argLine>
-                        <trimStackTrace>false</trimStackTrace>
                         <systemPropertyVariables>
                             <net.bytebuddy.experimental>${bytebuddy.experimental}</net.bytebuddy.experimental>
                             <net.bytebuddy.test.integration>${bytebuddy.integration}</net.bytebuddy.test.integration>
@@ -347,6 +351,9 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-deploy-plugin</artifactId>
                     <version>${version.plugin.deploy}</version>
+                    <configuration>
+                        <updateReleaseInfo>true</updateReleaseInfo>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -426,28 +433,18 @@
         </plugins>
     </reporting>
 
+    <distributionManagement>
+        <snapshotRepository>
+            <id>central</id>
+            <url>${nexus.url}/content/repositories/snapshots</url>
+        </snapshotRepository>
+        <repository>
+            <id>central</id>
+            <url>${nexus.url}/service/local/staging/deploy/maven2</url>
+        </repository>
+    </distributionManagement>
+
     <profiles>
-        <profile>
-            <id>publish</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-                <jdk>[1.8,)</jdk>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.sonatype.central</groupId>
-                        <artifactId>central-publishing-maven-plugin</artifactId>
-                        <version>${version.plugin.publishing}</version>
-                        <extensions>true</extensions>
-                        <configuration>
-                            <autoPublish>true</autoPublish>
-                            <publishingServerId>central</publishingServerId>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
         <!-- Runs the build with compatibility for Java 6 JVMs. -->
         <profile>
             <id>java6-compatibility</id>
@@ -462,6 +459,7 @@
                 <version.plugin.compiler>3.6.2</version.plugin.compiler>
                 <version.plugin.install>2.5.2</version.plugin.install>
                 <version.plugin.deploy>2.8.2</version.plugin.deploy>
+                <version.plugin.staging>1.6.8</version.plugin.staging>
                 <version.plugin.versions>2.4</version.plugin.versions>
                 <version.plugin.source>2.4</version.plugin.source>
                 <version.plugin.gpg>1.6</version.plugin.gpg>
@@ -542,6 +540,7 @@
                 <version.plugin.clean>3.1.0</version.plugin.clean>
                 <version.plugin.bundle>3.5.1</version.plugin.bundle>
                 <version.plugin.compiler>3.8.1</version.plugin.compiler>
+                <version.plugin.staging>1.6.8</version.plugin.staging>
                 <version.plugin.versions>2.8.1</version.plugin.versions>
                 <version.plugin.jxr>3.1.1</version.plugin.jxr>
                 <version.plugin.buildhelper>3.2.0</version.plugin.buildhelper>
@@ -572,6 +571,7 @@
                 <jdk>9</jdk>
             </activation>
             <properties>
+                <project.build.outputTimestamp />
                 <sourcecode.main.version>1.6</sourcecode.main.version>
                 <sourcecode.test.version>1.6</sourcecode.test.version>
                 <bytecode.main.version>1.6</bytecode.main.version>
@@ -677,7 +677,7 @@
                 <jacoco.skip>true</jacoco.skip>
             </properties>
         </profile>
-        <!-- Runs the build with compatibility for Java 17 JVMs. -->
+        <!-- Runs the build with compatibility for Java 15 JVMs. -->
         <profile>
             <id>java17-compatibility</id>
             <activation>
@@ -690,6 +690,7 @@
                 <bytecode.main.version>8</bytecode.main.version>
                 <bytecode.test.version>8</bytecode.test.version>
                 <jacoco.skip>true</jacoco.skip>
+                <bytebuddy.experimental>true</bytebuddy.experimental>
             </properties>
         </profile>
         <!-- Runs the build with compatibility for Java 18 JVMs. -->
@@ -705,6 +706,7 @@
                 <bytecode.main.version>8</bytecode.main.version>
                 <bytecode.test.version>8</bytecode.test.version>
                 <jacoco.skip>true</jacoco.skip>
+                <bytebuddy.experimental>true</bytebuddy.experimental>
             </properties>
         </profile>
         <!-- Runs the build with compatibility for Java 19 JVMs. -->
@@ -720,96 +722,7 @@
                 <bytecode.main.version>8</bytecode.main.version>
                 <bytecode.test.version>8</bytecode.test.version>
                 <jacoco.skip>true</jacoco.skip>
-            </properties>
-        </profile>
-        <!-- Runs the build with compatibility for Java 20 JVMs. -->
-        <profile>
-            <id>java20-compatibility</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-                <jdk>20</jdk>
-            </activation>
-            <properties>
-                <sourcecode.main.version>8</sourcecode.main.version>
-                <sourcecode.test.version>8</sourcecode.test.version>
-                <bytecode.main.version>8</bytecode.main.version>
-                <bytecode.test.version>8</bytecode.test.version>
-                <jacoco.skip>true</jacoco.skip>
-            </properties>
-        </profile>
-        <!-- Runs the build with compatibility for Java 21 JVMs. -->
-        <profile>
-            <id>java21-compatibility</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-                <jdk>21</jdk>
-            </activation>
-            <properties>
-                <sourcecode.main.version>8</sourcecode.main.version>
-                <sourcecode.test.version>8</sourcecode.test.version>
-                <bytecode.main.version>8</bytecode.main.version>
-                <bytecode.test.version>8</bytecode.test.version>
-                <jacoco.skip>true</jacoco.skip>
-            </properties>
-        </profile>
-        <!-- Runs the build with compatibility for Java 22 JVMs. -->
-        <profile>
-            <id>java22-compatibility</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-                <jdk>22</jdk>
-            </activation>
-            <properties>
-                <sourcecode.main.version>8</sourcecode.main.version>
-                <sourcecode.test.version>8</sourcecode.test.version>
-                <bytecode.main.version>8</bytecode.main.version>
-                <bytecode.test.version>8</bytecode.test.version>
-                <jacoco.skip>true</jacoco.skip>
-            </properties>
-        </profile>
-        <!-- Runs the build with compatibility for Java 23 JVMs. -->
-        <profile>
-            <id>java23-compatibility</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-                <jdk>23</jdk>
-            </activation>
-            <properties>
-                <sourcecode.main.version>8</sourcecode.main.version>
-                <sourcecode.test.version>8</sourcecode.test.version>
-                <bytecode.main.version>8</bytecode.main.version>
-                <bytecode.test.version>8</bytecode.test.version>
-                <jacoco.skip>true</jacoco.skip>
-            </properties>
-        </profile>
-        <!-- Runs the build with compatibility for Java 24 JVMs. -->
-        <profile>
-            <id>java24-compatibility</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-                <jdk>24</jdk>
-            </activation>
-            <properties>
-                <sourcecode.main.version>8</sourcecode.main.version>
-                <sourcecode.test.version>8</sourcecode.test.version>
-                <bytecode.main.version>8</bytecode.main.version>
-                <bytecode.test.version>8</bytecode.test.version>
-                <jacoco.skip>true</jacoco.skip>
-            </properties>
-        </profile>
-        <!-- Runs the build with compatibility for Java 25 JVMs. -->
-        <profile>
-            <id>java25-compatibility</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-                <jdk>25</jdk>
-            </activation>
-            <properties>
-                <sourcecode.main.version>8</sourcecode.main.version>
-                <sourcecode.test.version>8</sourcecode.test.version>
-                <bytecode.main.version>8</bytecode.main.version>
-                <bytecode.test.version>8</bytecode.test.version>
-                <jacoco.skip>true</jacoco.skip>
+                <bytebuddy.experimental>true</bytebuddy.experimental>
             </properties>
         </profile>
         <!-- Builds using a byte code target for Java 6. -->
@@ -955,7 +868,7 @@
                 <spotbugs.skip>true</spotbugs.skip>
             </properties>
         </profile>
-        <!-- Builds using a byte code target for Java 19. -->
+        <!-- Builds using a byte code target for Java 18. -->
         <profile>
             <id>java19</id>
             <activation>
@@ -967,89 +880,6 @@
                 <spotbugs.skip>true</spotbugs.skip>
             </properties>
         </profile>
-        <!-- Builds using a byte code target for Java 20. -->
-        <profile>
-            <id>java20</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <properties>
-                <bytecode.main.version>20</bytecode.main.version>
-                <bytecode.test.version>20</bytecode.test.version>
-                <spotbugs.skip>true</spotbugs.skip>
-            </properties>
-        </profile>
-        <!-- Builds using a byte code target for Java 21. -->
-        <profile>
-            <id>java21</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <properties>
-                <bytecode.main.version>21</bytecode.main.version>
-                <bytecode.test.version>21</bytecode.test.version>
-                <spotbugs.skip>true</spotbugs.skip>
-            </properties>
-        </profile>
-        <!-- Builds using a byte code target for Java 22. -->
-        <profile>
-            <id>java22</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <properties>
-                <bytecode.main.version>22</bytecode.main.version>
-                <bytecode.test.version>22</bytecode.test.version>
-                <spotbugs.skip>true</spotbugs.skip>
-            </properties>
-        </profile>
-        <!-- Builds using a byte code target for Java 23. -->
-        <profile>
-            <id>java23</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <properties>
-                <bytecode.main.version>23</bytecode.main.version>
-                <bytecode.test.version>23</bytecode.test.version>
-                <spotbugs.skip>true</spotbugs.skip>
-            </properties>
-        </profile>
-        <!-- Builds using a byte code target for Java 24. -->
-        <profile>
-            <id>java24</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <properties>
-                <bytecode.main.version>24</bytecode.main.version>
-                <bytecode.test.version>24</bytecode.test.version>
-                <spotbugs.skip>true</spotbugs.skip>
-            </properties>
-        </profile>
-        <!-- Builds using a byte code target for Java 25. -->
-        <profile>
-            <id>java25</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <properties>
-                <bytecode.main.version>25</bytecode.main.version>
-                <bytecode.test.version>25</bytecode.test.version>
-                <spotbugs.skip>true</spotbugs.skip>
-            </properties>
-        </profile>
-        <!-- Enables dynamic agent loading when running a JDK 22 or newer. -->
-        <profile>
-            <id>surefire-enable-dynamic-attach</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-                <jdk>[21,)</jdk>
-            </activation>
-            <properties>
-                <surefire.arguments>-XX:+EnableDynamicAgentLoading</surefire.arguments>
-            </properties>
-        </profile>
         <!-- Creates additional artifacts that are required for deployment. -->
         <profile>
             <id>extras</id>
@@ -1058,7 +888,6 @@
             </activation>
             <properties>
                 <bytebuddy.extras>true</bytebuddy.extras>
-                <bytebuddy.original-sources>false</bytebuddy.original-sources>
             </properties>
             <build>
                 <plugins>
@@ -1272,9 +1101,7 @@
                                     <skip>${japicmp.skip}</skip>
                                     <newVersion>
                                         <file>
-                                            <path>
-                                                ${project.build.directory}/${project.artifactId}-${project.version}.jar
-                                            </path>
+                                            <path>${project.build.directory}/${project.artifactId}-${project.version}.jar</path>
                                         </file>
                                     </newVersion>
                                     <parameter>
@@ -1282,7 +1109,7 @@
                                         <oldVersionPattern>\d+\.\d+\.\d+</oldVersionPattern>
                                         <ignoreMissingClasses>true</ignoreMissingClasses>
                                         <onlyBinaryIncompatible>true</onlyBinaryIncompatible>
-                                        <breakBuildBasedOnSemanticVersioning>false</breakBuildBasedOnSemanticVersioning>
+                                        <breakBuildBasedOnSemanticVersioning>true</breakBuildBasedOnSemanticVersioning>
                                     </parameter>
                                 </configuration>
                             </execution>

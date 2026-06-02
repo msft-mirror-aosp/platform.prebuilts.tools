@@ -3,7 +3,7 @@
   <parent>
     <artifactId>byte-buddy-parent</artifactId>
     <groupId>net.bytebuddy</groupId>
-    <version>1.17.7</version>
+    <version>1.14.18</version>
   </parent>
   <modelVersion>4.0.0</modelVersion>
   <artifactId>byte-buddy</artifactId>
@@ -98,8 +98,7 @@
                                 jdk.unsupported,
                                 net.bytebuddy.agent,
                                 com.sun.jna,
-                                com.sun.jna.platform,
-                                com.github.spotbugs.annotations</static-requires>
+                                com.sun.jna.platform</static-requires>
               <main-class>net.bytebuddy.build.Plugin$Engine$Default</main-class>
             </configuration>
           </execution>
@@ -121,7 +120,17 @@
         <plugins>
           <plugin>
             <artifactId>maven-source-plugin</artifactId>
-            <version>${version.plugin.source}</version>
+            <version>3.2.1</version>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+                <configuration>
+                  <skipSource>true</skipSource>
+                </configuration>
+              </execution>
+            </executions>
             <configuration>
               <skipSource>true</skipSource>
             </configuration>
@@ -135,7 +144,7 @@
         <plugins>
           <plugin>
             <artifactId>maven-shade-plugin</artifactId>
-            <version>${version.plugin.shade}</version>
+            <version>3.5.2</version>
             <executions>
               <execution>
                 <phase>package</phase>
@@ -145,21 +154,12 @@
                 <configuration>
                   <shadedArtifactAttached>false</shadedArtifactAttached>
                   <createDependencyReducedPom>true</createDependencyReducedPom>
-                  <createSourcesJar>${bytebuddy.extras}</createSourcesJar>
+                  <createSourcesJar>true</createSourcesJar>
                   <shadeSourcesContent>true</shadeSourcesContent>
                   <relocations>
                     <relocation>
-                      <pattern>${shade.asm.source}</pattern>
-                      <shadedPattern>${shade.asm.target}</shadedPattern>
-                    </relocation>
-                    <relocation>
-                      <pattern>${shade.asmjdkbridge.source}</pattern>
-                      <shadedPattern>${shade.asmjdkbridge.target}</shadedPattern>
-                    </relocation>
-                    <relocation>
-                      <pattern>codes/rafael/asmjdkbridge</pattern>
-                      <shadedPattern>net/bytebuddy/jar/asmjdkbridge</shadedPattern>
-                      <rawString>true</rawString>
+                      <pattern>org.objectweb.asm</pattern>
+                      <shadedPattern>net.bytebuddy.jar.asm</shadedPattern>
                     </relocation>
                   </relocations>
                   <filters>
@@ -177,16 +177,6 @@
                         <exclude>**/module-info.class</exclude>
                         <exclude>**/LICENSE</exclude>
                         <exclude>**/NOTICE</exclude>
-                      </excludes>
-                    </filter>
-                    <filter>
-                      <artifact>codes.rafael.asmjdkbridge:*</artifact>
-                      <includes>
-                        <include>META-INF/versions/**</include>
-                      </includes>
-                      <excludes>
-                        <exclude>META-INF/MANIFEST.MF</exclude>
-                        <exclude>**/module-info.class</exclude>
                       </excludes>
                     </filter>
                     <filter>
@@ -224,12 +214,14 @@
               <dependency>
                 <groupId>org.ow2.asm</groupId>
                 <artifactId>asm</artifactId>
-                <version>${version.asm}</version>
+                <version>9.7</version>
+                <scope>compile</scope>
               </dependency>
               <dependency>
                 <groupId>org.ow2.asm</groupId>
                 <artifactId>asm-commons</artifactId>
-                <version>${version.asm}</version>
+                <version>9.7</version>
+                <scope>compile</scope>
               </dependency>
             </dependencies>
           </plugin>
@@ -256,12 +248,8 @@
                   <shadeSourcesContent>true</shadeSourcesContent>
                   <relocations>
                     <relocation>
-                      <pattern>${shade.asm.source}</pattern>
-                      <shadedPattern>${shade.asm.target}</shadedPattern>
-                    </relocation>
-                    <relocation>
-                      <pattern>${shade.asmjdkbridge.source}</pattern>
-                      <shadedPattern>${shade.asmjdkbridge.target}</shadedPattern>
+                      <pattern>${shade.source}</pattern>
+                      <shadedPattern>${shade.target}</shadedPattern>
                     </relocation>
                   </relocations>
                   <filters>
@@ -269,7 +257,6 @@
                       <artifact>net.bytebuddy:byte-buddy-dep:*</artifact>
                       <excludes>
                         <exclude>META-INF/MANIFEST.MF</exclude>
-                        <exclude>META-INF/maven/**</exclude>
                       </excludes>
                     </filter>
                     <filter>
@@ -279,16 +266,6 @@
                         <exclude>**/module-info.class</exclude>
                         <exclude>**/LICENSE</exclude>
                         <exclude>**/NOTICE</exclude>
-                      </excludes>
-                    </filter>
-                    <filter>
-                      <artifact>codes.rafael.asmjdkbridge:*</artifact>
-                      <includes>
-                        <include>META-INF/versions/**</include>
-                      </includes>
-                      <excludes>
-                        <exclude>META-INF/MANIFEST.MF</exclude>
-                        <exclude>**/module-info.class</exclude>
                       </excludes>
                     </filter>
                     <filter>
@@ -324,48 +301,6 @@
                 <artifactId>asm</artifactId>
                 <version>${version.asm}</version>
               </dependency>
-              <dependency>
-                <groupId>org.ow2.asm</groupId>
-                <artifactId>asm-commons</artifactId>
-                <version>${version.asm}</version>
-              </dependency>
-            </dependencies>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-    <profile>
-      <id>multi-release</id>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>codes.rafael.bytecodeupdate</groupId>
-            <artifactId>bytecode-update-maven-plugin</artifactId>
-            <version>${version.plugin.bytecode-update}</version>
-            <executions>
-              <execution>
-                <id>multi-release</id>
-                <phase>prepare-package</phase>
-                <goals>
-                  <goal>update-bytecode</goal>
-                </goals>
-                <configuration>
-                  <outputDirectory>${project.build.outputDirectory}/META-INF/versions/9</outputDirectory>
-                  <oldPackage>${shade.asm.source}</oldPackage>
-                  <newPackage>${shade.asm.target}</newPackage>
-                  <artifacts>
-                    <artifact>org\.ow2\.asm:.*</artifact>
-                  </artifacts>
-                  <includes>
-                    <include>org/objectweb/asm/[a-zA-Z0-9$\.]+</include>
-                    <include>org/objectweb/asm/signature/[a-zA-Z0-9$\.]+</include>
-                    <include>org/objectweb/asm/commons/.*Remapper.*</include>
-                    <include>org/objectweb/asm/commons/ModuleHashesAttribute[a-zA-Z0-9$\.]*.class</include>
-                  </includes>
-                </configuration>
-              </execution>
-            </executions>
-            <dependencies>
               <dependency>
                 <groupId>org.ow2.asm</groupId>
                 <artifactId>asm-commons</artifactId>
@@ -404,10 +339,7 @@
     </dependency>
   </dependencies>
   <properties>
-    <shade.asmjdkbridge.target>net.bytebuddy.jar.asmjdkbridge</shade.asmjdkbridge.target>
     <japicmp.skip>true</japicmp.skip>
-    <shade.asm.source>org.objectweb.asm</shade.asm.source>
-    <shade.asm.target>net.bytebuddy.jar.asm</shade.asm.target>
     <packages.list.external>net.bytebuddy,
             net.bytebuddy.agent.builder,
             net.bytebuddy.asm,
@@ -442,11 +374,11 @@
             net.bytebuddy.utility.nullability,
             net.bytebuddy.utility.privilege,
             net.bytebuddy.utility.visitor,
-            ${shade.asm.target},
-            ${shade.asm.target}.signature,
-            ${shade.asm.target}.commons,
-            ${shade.asmjdkbridge.target}</packages.list.external>
+            ${shade.target},
+            ${shade.target}.signature,
+            ${shade.target}.commons</packages.list.external>
+    <shade.source>org.objectweb.asm</shade.source>
+    <shade.target>net.bytebuddy.jar.asm</shade.target>
     <packages.list.internal>net.bytebuddy.utility.dispatcher</packages.list.internal>
-    <shade.asmjdkbridge.source>codes.rafael.asmjdkbridge</shade.asmjdkbridge.source>
   </properties>
 </project>
