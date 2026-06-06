@@ -80,6 +80,7 @@ data_sources {
       atrace_categories: "am"
       atrace_categories: "dalvik"
       atrace_categories: "binder_driver"
+      atrace_categories: "cpm"
     }
   }
 }
@@ -105,6 +106,12 @@ data_sources {
   config {
     name: "linux.system_info"
     target_buffer: 1
+  }
+}
+
+data_sources: {
+  config {
+    name: "android.aflags"
   }
 }
 

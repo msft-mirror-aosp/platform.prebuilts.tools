@@ -63,6 +63,8 @@ data_sources {
       disabled_categories:"*"
       enabled_categories: "cc"
       enabled_categories: "mq"
+      # Recomposition tracing (disabled by default).
+      enabled_categories: "rc"
     }
   }
   producer_name_regex_filter: "com.android.systemui"
@@ -114,10 +116,24 @@ data_sources {
       ftrace_events: "fastrpc/fastrpc_dma_stat"
 
       # Power events
+      ftrace_events: "cpuhp/cpuhp_multi_enter"
+      ftrace_events: "cpuhp/cpuhp_enter"
+      ftrace_events: "cpuhp/cpuhp_exit"
+      ftrace_events: "devfreq/devfreq_frequency"
       ftrace_events: "power/suspend_resume"
       ftrace_events: "power/cpu_frequency"
       ftrace_events: "power/cpu_idle"
       ftrace_events: "power/gpu_frequency"
+      ftrace_events: "power/gpu_work_period"
+      ftrace_events: "power/gpu_power_state"
+      ftrace_events: "mali/gpu_power_state"
+
+      # GPU events
+      ftrace_events: "drm/drm_vblank_event"
+      ftrace_events: "drm/drm_vblank_event_delivered"
+      ftrace_events: "gpu_scheduler/drm_sched_job"
+      ftrace_events: "gpu_scheduler/drm_run_job"
+      ftrace_events: "gpu_scheduler/drm_sched_process_job"
 
       # Old (kernel) LMK
       ftrace_events: "lowmemorykiller/lowmemory_kill"
@@ -144,8 +160,23 @@ data_sources {
       atrace_categories: "res"
       atrace_categories: "power"
       atrace_categories: "network"
-
+      atrace_categories: "cpm"
     }
+  }
+}
+
+data_sources {
+  config {
+    name: "gpu.counters"
+    gpu_counter_config {
+      counter_period_ns: 300000
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "gpu.renderstages"
   }
 }
 
@@ -199,6 +230,7 @@ data_sources {
       meminfo_counters: MEMINFO_ANON_PAGES
       meminfo_counters: MEMINFO_MAPPED
       meminfo_counters: MEMINFO_SHMEM
+      cpufreq_period_ms: 1000
     }
   }
 }
@@ -239,5 +271,11 @@ data_sources: {
             }
             max_daemon_memory_kb: 524288
     }
+  }
+}
+
+data_sources: {
+  config {
+    name: "android.aflags"
   }
 }

@@ -1,0 +1,264 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# =============================================================================
+# BUFFER CONFIGURATIONS (Total RAM Allocation: ~320MB)
+# =============================================================================
+
+# Buffer 0: System Core, Winscope, SurfaceFlinger, and Ftrace (Unified Buffer)
+buffers {
+  size_kb: 327680
+  fill_policy: RING_BUFFER
+}
+
+# =============================================================================
+# DATA SOURCES: BUFFER 0 (SYSTEM CORE)
+# =============================================================================
+
+data_sources {
+  config {
+    name: "track_event"
+    target_buffer: 0
+    track_event_config {
+      disabled_categories: "*"
+      enabled_categories: "servicemanager"
+    }
+  }
+  producer_name_regex_filter: "/system/bin/servicemanager"
+}
+
+data_sources {
+  config {
+    name: "track_event"
+    target_buffer: 0
+    track_event_config {
+      disabled_categories: "*"
+      enabled_categories: "cc"
+      enabled_categories: "mq"
+    }
+  }
+  producer_name_regex_filter: "com.android.systemui"
+}
+
+data_sources {
+  config {
+    name: "linux.ftrace"
+    target_buffer: 0
+    ftrace_config {
+      # Upgraded kernel buffer to survive 15-second high-frequency trace scheduling
+      buffer_size_kb: 32768
+      drain_period_ms: 250
+      throttle_rss_stat: true
+      compact_sched { enabled: true }
+      symbolize_ksyms: true
+      initialize_ksyms_synchronously_for_testing: true
+      ksyms_mem_policy: KSYMS_RETAIN
+      ftrace_events: "task/task_newtask"
+      ftrace_events: "task/task_rename"
+      ftrace_events: "sched/sched_process_exit"
+      ftrace_events: "sched/sched_process_free"
+      ftrace_events: "rss_stat"
+      ftrace_events: "ion_heap_shrink"
+      ftrace_events: "ion_heap_grow"
+      ftrace_events: "ion/ion_stat"
+      ftrace_events: "dmabuf/dmabuf_alloc"
+      ftrace_events: "dmabuf/dmabuf_free"
+      ftrace_events: "dmabuf_heap/dma_heap_stat"
+      ftrace_events: "oom_score_adj_update"
+      ftrace_events: "gpu_mem/gpu_mem_total"
+      ftrace_events: "fastrpc/fastrpc_dma_stat"
+      ftrace_events: "power/suspend_resume"
+      ftrace_events: "power/cpu_frequency"
+      ftrace_events: "power/cpu_idle"
+      ftrace_events: "power/wakeup_source_activate"
+      ftrace_events: "power/wakeup_source_deactivate"
+      ftrace_events: "lowmemorykiller/lowmemory_kill"
+      atrace_apps: "*"
+      atrace_categories: "am"
+      atrace_categories: "aidl"
+      atrace_categories: "bionic"
+      atrace_categories: "camera"
+      atrace_categories: "wm"
+      atrace_categories: "dalvik"
+      atrace_categories: "sched"
+      atrace_categories: "freq"
+      atrace_categories: "gfx"
+      atrace_categories: "video"
+      atrace_categories: "view"
+      atrace_categories: "webview"
+      atrace_categories: "input"
+      atrace_categories: "hal"
+      atrace_categories: "binder_driver"
+      atrace_categories: "sync"
+      atrace_categories: "workq"
+      atrace_categories: "res"
+      atrace_categories: "power"
+      atrace_categories: "network"
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "android.gpu.memory"
+    target_buffer: 0
+  }
+}
+
+data_sources {
+  config {
+    name: "linux.process_stats"
+    target_buffer: 0
+    process_stats_config {
+      proc_stats_poll_ms: 10000
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "linux.system_info"
+    target_buffer: 0
+  }
+}
+
+data_sources {
+  config {
+    name: "linux.sys_stats"
+    target_buffer: 0
+    sys_stats_config {
+      meminfo_period_ms: 1000
+      meminfo_counters: MEMINFO_MEM_TOTAL
+      meminfo_counters: MEMINFO_MEM_FREE
+      meminfo_counters: MEMINFO_MEM_AVAILABLE
+      meminfo_counters: MEMINFO_BUFFERS
+      meminfo_counters: MEMINFO_CACHED
+      meminfo_counters: MEMINFO_SWAP_CACHED
+      meminfo_counters: MEMINFO_ACTIVE
+      meminfo_counters: MEMINFO_INACTIVE
+      meminfo_counters: MEMINFO_ACTIVE_ANON
+      meminfo_counters: MEMINFO_INACTIVE_ANON
+      meminfo_counters: MEMINFO_ACTIVE_FILE
+      meminfo_counters: MEMINFO_INACTIVE_FILE
+      meminfo_counters: MEMINFO_UNEVICTABLE
+      meminfo_counters: MEMINFO_SWAP_TOTAL
+      meminfo_counters: MEMINFO_SWAP_FREE
+      meminfo_counters: MEMINFO_DIRTY
+      meminfo_counters: MEMINFO_WRITEBACK
+      meminfo_counters: MEMINFO_ANON_PAGES
+      meminfo_counters: MEMINFO_MAPPED
+      meminfo_counters: MEMINFO_SHMEM
+    }
+  }
+}
+
+# =============================================================================
+# DATA SOURCES: BUFFER 1 (WINSCOPE USER-SPACE LOGS & INPUT)
+# =============================================================================
+
+data_sources {
+  config {
+    name: "android.windowmanager"
+    target_buffer: 0
+    windowmanager_config: {
+      log_level: LOG_LEVEL_VERBOSE
+      log_frequency: LOG_FREQUENCY_TRANSACTION
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "android.protolog"
+    target_buffer: 0
+    protolog_config: {
+      tracing_mode: ENABLE_ALL
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "android.input.inputevent"
+    target_buffer: 0
+    android_input_event_config: {
+      mode: TRACE_MODE_TRACE_ALL
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "com.android.wm.shell.transition"
+    target_buffer: 0
+  }
+}
+
+data_sources {
+  config {
+    name: "android.inputmethod"
+    target_buffer: 0
+  }
+}
+
+data_sources {
+  config {
+    name: "android.viewcapture"
+    target_buffer: 0
+  }
+}
+
+# =============================================================================
+# DATA SOURCES: BUFFER 2 (SURFACEFLINGER LAYERS & SNAPSHOTS)
+# =============================================================================
+
+data_sources {
+  config {
+    name: "android.surfaceflinger.layers"
+    target_buffer: 0
+    surfaceflinger_layers_config: {
+      mode: MODE_ACTIVE
+      trace_flags: TRACE_FLAG_INPUT
+      trace_flags: TRACE_FLAG_COMPOSITION
+      trace_flags: TRACE_FLAG_HWC
+      trace_flags: TRACE_FLAG_BUFFERS
+      trace_flags: TRACE_FLAG_VIRTUAL_DISPLAYS
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "android.surfaceflinger.transactions"
+    target_buffer: 0
+    surfaceflinger_transactions_config: {
+      mode: MODE_ACTIVE
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "android.surfaceflinger.frametimeline"
+    target_buffer: 0
+  }
+}
+
+# =============================================================================
+# FILE SYSTEM & STREAMING TIMINGS
+# =============================================================================
+write_into_file: true
+
+# Streams to disk 4 times a second to handle ProtoLog and Layer volume safely
+file_write_period_ms: 250
