@@ -5,7 +5,7 @@
     <parent>
         <groupId>net.bytebuddy</groupId>
         <artifactId>byte-buddy-parent</artifactId>
-        <version>1.14.18</version>
+        <version>1.17.7</version>
     </parent>
 
     <artifactId>byte-buddy-agent</artifactId>
@@ -22,7 +22,8 @@
     </properties>
 
     <name>Byte Buddy agent</name>
-    <description>The Byte Buddy agent offers convenience for attaching an agent to the local or a remote VM.</description>
+    <description>The Byte Buddy agent offers convenience for attaching an agent to the local or a remote VM.
+    </description>
 
     <!--
       The JNA dependency can be excluded safely. Byte Buddy will safely discover the
@@ -69,7 +70,7 @@
         <dependency>
             <groupId>net.bytebuddy</groupId>
             <artifactId>byte-buddy</artifactId>
-            <version>1.14.17</version>
+            <version>1.17.6</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -131,7 +132,12 @@
                                 <Can-Set-Native-Method-Prefix>true</Can-Set-Native-Method-Prefix>
                                 <Import-Package>
                                     ${attach.package.sun};resolution:="optional",
-                                    ${attach.package.ibm};resolution:="optional"
+                                    ${attach.package.ibm};resolution:="optional",
+                                    com.sun.jna;resolution:="optional",
+                                    com.sun.jna.platform;resolution:="optional",
+                                    com.sun.jna.platform.win32;resolution:="optional",
+                                    com.sun.jna.win32;resolution:="optional",
+                                    com.sun.jna.ptr;resolution:="optional"
                                 </Import-Package>
                                 <Export-Package>${packages.list}</Export-Package>
                             </instructions>
@@ -168,7 +174,8 @@
                             <static-requires>
                                 jdk.attach,
                                 com.sun.jna,
-                                com.sun.jna.platform
+                                com.sun.jna.platform,
+                                com.github.spotbugs.annotations
                             </static-requires>
                         </configuration>
                     </execution>
@@ -201,7 +208,9 @@
                                     <arguments>
                                         <argument>-shared</argument>
                                         <argument>-o</argument>
-                                        <argument>${project.basedir}/src/main/resources/win32-x86/attach_hotspot_windows.dll</argument>
+                                        <argument>
+                                            ${project.basedir}/src/main/resources/win32-x86/attach_hotspot_windows.dll
+                                        </argument>
                                         <argument>${project.basedir}/src/main/c/attach_hotspot_windows.c</argument>
                                     </arguments>
                                 </configuration>
@@ -217,9 +226,68 @@
                                     <arguments>
                                         <argument>-shared</argument>
                                         <argument>-o</argument>
-                                        <argument>${project.basedir}/src/main/resources/win32-x86-64/attach_hotspot_windows.dll</argument>
+                                        <argument>
+                                            ${project.basedir}/src/main/resources/win32-x86-64/attach_hotspot_windows.dll
+                                        </argument>
                                         <argument>${project.basedir}/src/main/c/attach_hotspot_windows.c</argument>
                                     </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>multi-release</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <version>${version.plugin.compiler}</version>
+                        <executions>
+                            <execution>
+                                <id>multi-release</id>
+                                <goals>
+                                    <goal>compile</goal>
+                                </goals>
+                                <phase>prepare-package</phase>
+                                <configuration>
+                                    <outputDirectory>${project.build.outputDirectory}/META-INF/versions/9
+                                    </outputDirectory>
+                                    <target>1.8</target>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <version>${version.plugin.antrun}</version>
+                        <executions>
+                            <execution>
+                                <id>modify-source-jar</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                                <configuration>
+                                    <skip>${bytebuddy.original-sources}</skip>
+                                    <target>
+                                        <delete dir="${project.build.directory}/sources-copy" failonerror="false" />
+                                        <unzip src="${project.build.directory}/byte-buddy-agent-${project.version}-sources.jar" dest="${project.build.directory}/sources-copy" />
+                                        <copy todir="${project.build.directory}/sources-copy/META-INF/versions/9">
+                                            <fileset dir="${project.build.directory}/sources-copy">
+                                                <include name="net/bytebuddy/**/*.java" />
+                                            </fileset>
+                                        </copy>
+                                        <delete file="${project.build.directory}/byte-buddy-agent-${project.version}-sources.jar" />
+                                        <zip basedir="${project.build.directory}/sources-copy" destfile="${project.build.directory}/byte-buddy-agent-${project.version}-sources.jar" modificationtime="${project.build.outputTimestamp}" />
+                                    </target>
                                 </configuration>
                             </execution>
                         </executions>
